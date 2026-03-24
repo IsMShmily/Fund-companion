@@ -137,6 +137,10 @@ npm run build
 npm run preview
 ```
 
+## 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源。
+
 ## 注意事项
 
 - 基金数据来源于同花顺 API
