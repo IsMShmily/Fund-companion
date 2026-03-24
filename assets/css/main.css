@@ -1,0 +1,225 @@
+/* Nuxt UI 会自动处理 Tailwind CSS，这里只需要自定义样式 */
+body {
+  @apply antialiased;
+}
+
+/* 弹窗遮罩：保证半透明黑色可见（避免被主题 gray 覆盖） */
+.fund-modal-overlay {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 通知 Toast 背景：UNotifications 使用 Teleport 到 body，此处选中每个通知卡片 */
+.fund-notifications-wrapper [class*="rounded"][class*="ring"],
+.fund-notifications-wrapper div[role="status"] > div {
+  background-color: #393e46 !important;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3) !important;
+}
+
+/* 自定义配色 CSS 变量 */
+:root {
+  --color-primary-50: #E0F7FA;
+  --color-primary-100: #B2EBF2;
+  --color-primary-200: #80DEEA;
+  --color-primary-300: #4DD0E1;
+  --color-primary-400: #26C6DA;
+  --color-primary-500: #00ADB5;
+  --color-primary-600: #008A91;
+  --color-primary-700: #006B70;
+  --color-primary-800: #004D52;
+  --color-primary-900: #002E33;
+  
+  --color-gray-50: #EEEEEE;
+  --color-gray-100: #EEEEEE;
+  --color-gray-200: #EEEEEE;
+  --color-gray-300: #EEEEEE;
+  --color-gray-400: #EEEEEE;
+  --color-gray-500: #393E46;
+  --color-gray-600: #393E46;
+  --color-gray-700: #222831;
+  --color-gray-800: #222831;
+  --color-gray-900: #222831;
+
+  /* 我的持仓列表专用 */
+  --fund-surface: #393e46;
+  --fund-card-bg: #222831;
+  --fund-primary: #00adb5;
+  --fund-text: #eeeeee;
+  --fund-profit: #ff6b6b;
+  --fund-loss: #22c55e;
+}
+
+/* 我的持仓列表：层次、动效与空间 */
+.fund-holdings-list .fund-holdings-total {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 173, 181, 0.2);
+  margin-bottom: 0.75rem;
+}
+
+.fund-holdings-list .fund-holdings-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .fund-holdings-list .fund-holdings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+  }
+}
+@media (min-width: 1024px) {
+  .fund-holdings-list .fund-holdings-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+.fund-holdings-list .fund-holdings-card {
+  border-left: 3px solid var(--fund-primary);
+  padding: 0.625rem 0.75rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  animation: fund-holdings-reveal 0.4s ease-out backwards;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.fund-holdings-list .fund-holdings-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+.fund-holdings-list .fund-holdings-card[data-index="0"] { animation-delay: 0.02s; }
+.fund-holdings-list .fund-holdings-card[data-index="1"] { animation-delay: 0.06s; }
+.fund-holdings-list .fund-holdings-card[data-index="2"] { animation-delay: 0.1s; }
+.fund-holdings-list .fund-holdings-card[data-index="3"] { animation-delay: 0.14s; }
+.fund-holdings-list .fund-holdings-card[data-index="4"] { animation-delay: 0.18s; }
+.fund-holdings-list .fund-holdings-card[data-index="5"] { animation-delay: 0.22s; }
+.fund-holdings-list .fund-holdings-card[data-index="6"] { animation-delay: 0.26s; }
+.fund-holdings-list .fund-holdings-card[data-index="7"] { animation-delay: 0.3s; }
+.fund-holdings-list .fund-holdings-card[data-index="8"] { animation-delay: 0.34s; }
+.fund-holdings-list .fund-holdings-card[data-index="9"] { animation-delay: 0.38s; }
+
+@keyframes fund-holdings-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 持仓 + 当日收益 行：标签与数值对齐 */
+.fund-holding-meta {
+  --meta-gap: 0.25rem;
+  text-align: left;
+}
+.fund-holding-meta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: var(--meta-gap) 0.75rem;
+}
+.fund-holding-meta__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  min-height: 1.25rem;
+  text-align: left;
+}
+.fund-holding-meta__label {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(238, 238, 238, 0.5);
+}
+.fund-holding-meta__value {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fund-primary);
+}
+.fund-holding-meta__value--editable {
+  cursor: pointer;
+  text-underline-offset: 2px;
+}
+.fund-holding-meta__value--editable:hover {
+  text-decoration: underline;
+  color: #26c6da;
+}
+.fund-holding-meta__value--profit.positive {
+  color: var(--fund-profit);
+  font-weight: 700;
+}
+.fund-holding-meta__value--profit.negative {
+  color: var(--fund-loss);
+  font-weight: 700;
+}
+.fund-holding-meta__input {
+  width: 5.5rem;
+}
+.fund-holding-meta__input input {
+  color: var(--fund-primary) !important;
+  font-weight: 600;
+}
+
+/* 全局覆盖所有白色和默认边框 */
+* {
+  border-color: rgb(34, 40, 49) !important;
+}
+
+/* 覆盖所有可能的白色边框变体 */
+[style*="border-color: #fff"],
+[style*="border-color:#fff"],
+[style*="border-color: #ffffff"],
+[style*="border-color:#ffffff"],
+[style*="border-color: white"],
+[style*="border-color:white"],
+[style*="borderColor: #fff"],
+[style*="borderColor:#fff"],
+[style*="borderColor: #ffffff"],
+[style*="borderColor:#ffffff"],
+[style*="borderColor: white"],
+[style*="borderColor:white"],
+[style*="border-top-color: #fff"],
+[style*="border-right-color: #fff"],
+[style*="border-bottom-color: #fff"],
+[style*="border-left-color: #fff"] {
+  border-color: rgb(34, 40, 49) !important;
+  border-top-color: rgb(34, 40, 49) !important;
+  border-right-color: rgb(34, 40, 49) !important;
+  border-bottom-color: rgb(34, 40, 49) !important;
+  border-left-color: rgb(34, 40, 49) !important;
+}
+
+/* 覆盖 Nuxt UI 组件的边框 */
+[class*="ui"],
+[class*="nuxt-ui"],
+[class*="UCard"],
+[class*="UButton"],
+[class*="UInput"],
+[class*="USelect"],
+[class*="UBadge"],
+[class*="UAlert"],
+[class*="UTable"],
+[class*="UForm"],
+[class*="UFormGroup"] {
+  border-color: rgb(34, 40, 49) !important;
+}
+
+[class*="ui"] *,
+[class*="nuxt-ui"] *,
+[class*="UCard"] *,
+[class*="UButton"] *,
+[class*="UInput"] *,
+[class*="USelect"] *,
+[class*="UBadge"] *,
+[class*="UAlert"] *,
+[class*="UTable"] *,
+[class*="UForm"] *,
+[class*="UFormGroup"] * {
+  border-color: rgb(34, 40, 49) !important;
+}
